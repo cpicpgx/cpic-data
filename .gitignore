@@ -19,18 +19,9 @@
 
 # External tools
 .gradle/
-.pnp.*
-.yarn/*
-**/.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/sdks
-!.yarn/versions
 /.vagrant/
 /bin/swagger-codegen-cli*.jar
 node_modules/
-yarn-error.log
 pgkb-tools/bin/node_modules/
 
 **/.env

@@ -54,5 +54,5 @@
     "release": "semantic-release",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "packageManager": "yarn@3.5.0"
+  "packageManager": "pnpm@12.15.0"
 }

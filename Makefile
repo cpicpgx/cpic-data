@@ -4,11 +4,11 @@ UNTAG_NAME = ${ARCHIVE_NAME}.sql
 INSERTS_NAME = $(ARCHIVE_NAME)-$(shell git describe --tags)_inserts.sql
 
 ifeq ($(OS),Windows_NT)
-	YARN_CMD := cmd /c yarn --silent
+	PNPM_CMD := cmd /c pnpm install --silent
 	GRADLE_CMD := cmd /c gradlew.bat
 	GIT_CLONE_OPTS := --config core.filemode=false
 else
-	YARN_CMD := yarn --silent
+	PNPM_CMD := pnpm install --silent
 	GRADLE_CMD := ./gradlew
 	GIT_CLONE_OPTS :=
 endif
@@ -18,7 +18,7 @@ endif
 dev-init:
 	@if [ ! -d "cpic-data.wiki" ];     then echo "Cloning wiki...";            git clone                   https://github.com/cpicpgx/cpic-data.wiki.git     cpic-data.wiki;     fi
 	@if [ ! -d "cpic-support-files" ]; then echo "Cloning cpic-support-files"; git clone ${GIT_CLONE_OPTS} https://github.com/cpicpgx/cpic-support-files.git cpic-support-files; fi
-	@${YARN_CMD}
+	@${PNPM_CMD}
 
 
 .PHONY: dump

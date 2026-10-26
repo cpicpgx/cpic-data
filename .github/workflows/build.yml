@@ -49,17 +49,20 @@ jobs:
           java-version: 25
           cache: 'gradle'
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
       - name: Setup node
         uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: 'yarn'
+          cache: 'pnpm'
 
       - name: Build and test
         run: ./gradlew test
 
-      - name: Install yarn dependencies
-        run: yarn install --immutable
+      - name: Install pnpm dependencies
+        run: pnpm install --frozen-lockfile
 
       # checking out default branch, which should be staging!
       - name: Checkout cpic-support-files

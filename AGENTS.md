@@ -9,11 +9,11 @@ This is the data pipeline for [CPIC](https://www.clinpgx.org/cpic) (Clinical Pha
 ## Dev Environment Setup
 
 ```sh
-make dev-init   # clone cpic-support-files + cpic-data.wiki submodules, install yarn deps
+make dev-init   # clone cpic-support-files + cpic-data.wiki submodules, install pnpm deps
 make compile    # build the fat JAR (build/libs/CpicData-all.jar)
 ```
 
-The project uses Java 25 (Gradle + Shadow plugin for fat JAR) and Node.js 24 (Yarn 3).
+The project uses Java 25 (Gradle + Shadow plugin for fat JAR) and Node.js 24 (pnpm).
 
 ## Database Configuration
 
