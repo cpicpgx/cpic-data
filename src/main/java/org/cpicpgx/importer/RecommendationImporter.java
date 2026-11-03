@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.WordUtils;
+import org.apache.logging.log4j.util.Strings;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.cpicpgx.db.LookupMethod;
 import org.cpicpgx.exception.NotFoundException;
@@ -114,7 +115,7 @@ public class RecommendationImporter extends BaseDirectoryImporter {
 
           // caching column indexes for different types of data
           Map<String, Integer> phenotypeIdxMap = new HashMap<>();
-          Map<String, Integer> implIdxMap = new HashMap<>();
+          Map<Integer, String> implIdxMap = new HashMap<>();
           Map<String, Integer> asIdxMap = new HashMap<>();
           Map<String, Integer> alleleIdxMap = new HashMap<>();
           int idxRecommendation = -1;
@@ -136,11 +137,12 @@ public class RecommendationImporter extends BaseDirectoryImporter {
             // figuring out the index of each type of column
             if (implMatch.matches()) {
               if (implMatch.group(1) != null) {
-                implIdxMap.put(implMatch.group(1), j);
-              } else if (dbHarness.getGenes().size() == 1) {
-                implIdxMap.put(dbHarness.getGenes().get(0), j);
+                implIdxMap.put(j, implMatch.group(1));
               } else {
-                throw new RuntimeException("Unexpected implication column setup");
+                if (dbHarness.getGenes().size() == 1 && !implIdxMap.isEmpty()) {
+                  throw new RuntimeException("More than one implication column for single-gene guideline");
+                }
+                implIdxMap.put(j, Strings.EMPTY);
               }
             } else if (asMatch.matches()) {
               if (asMatch.group(1) != null) {
@@ -175,8 +177,8 @@ public class RecommendationImporter extends BaseDirectoryImporter {
           observedGenes.addAll(phenotypeIdxMap.keySet());
           observedGenes.addAll(alleleIdxMap.keySet());
           observedGenes.addAll(asIdxMap.keySet());
-          if (!CollectionUtils.isEqualCollection(observedGenes, dbHarness.getGenes())) {
-            throw new RuntimeException("Observed genes " + String.join(";", phenotypeIdxMap.keySet()) + " does not match expected genes " + String.join(";", dbHarness.getGenes()));
+          if (!CollectionUtils.isSubCollection(observedGenes, dbHarness.getGenes())) {
+            throw new RuntimeException("Recommendation genes " + String.join(";", phenotypeIdxMap.keySet()) + " must be a subset of guideline genes " + String.join(";", dbHarness.getGenes()));
           }
 
           for (String gene : dbHarness.getGenes()) {
@@ -189,18 +191,16 @@ public class RecommendationImporter extends BaseDirectoryImporter {
                   throw new RuntimeException("Phenotype column missing for " + gene);
                 }
                 break;
-              case PHENOTYPE:
-                if (phenotypeIdxMap.get(gene) == null) {
-                  throw new RuntimeException("Phenotype column missing for " + gene);
-                }
-                break;
               case ALLELE_STATUS:
                 if (alleleIdxMap.get(gene) == null) {
                   throw new RuntimeException("Allele status column missing for " + gene);
                 }
-                break;
-              default:
-                throw new RuntimeException("Unsupported lookup method for " + gene);
+            }
+          }
+
+          for (String gene : phenotypeIdxMap.keySet()) {
+            if (!dbHarness.getGenes().contains(gene)) {
+              throw new RuntimeException("Phenotype given for gene not in guideline: " + gene);
             }
           }
 
@@ -246,8 +246,9 @@ public class RecommendationImporter extends BaseDirectoryImporter {
                 }
               }
 
-              for (String gene : implIdxMap.keySet()) {
-                implication.put(gene, dataRow.getText(implIdxMap.get(gene)));
+              for (Integer implIdx : implIdxMap.keySet()) {
+                String gene = implIdxMap.get(implIdx);
+                implication.put(gene, dataRow.getText(implIdx));
               }
               for (String gene : alleleIdxMap.keySet()) {
                 alleleStatus.put(gene, dataRow.getText(alleleIdxMap.get(gene)));
@@ -373,7 +374,11 @@ public class RecommendationImporter extends BaseDirectoryImporter {
 
         this.insertStmt.setLong(1, guidelineId);
         this.insertStmt.setString(2, drugId);
-        this.insertStmt.setString(3, gson.toJson(implication));
+        if (implication.containsKey(Strings.EMPTY)) {
+          this.insertStmt.setString(3, gson.toJson(implication.get(Strings.EMPTY)));
+        } else {
+          this.insertStmt.setString(3, gson.toJson(implication));
+        }
         if (StringUtils.isNotBlank(recommendation)) {
           this.insertStmt.setString(4, recommendation);
         } else {
