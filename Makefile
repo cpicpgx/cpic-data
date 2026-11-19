@@ -68,6 +68,16 @@ jar: compile
 data-changelog:
 	java -cp build/libs/CpicData-all.jar org.cpicpgx.exporter.ChangelogExporter -d .
 
+# run during deploy, after `make import`: list change_log entries not yet in a release (for the release notes)
+.PHONY: release-data-notes
+release-data-notes:
+	node src/main/node/release/data-changes.mjs notes out/release/data-changes.md
+
+# run during deploy, after the release is published and before `make archive`: mark them as released in HEAD's tag
+.PHONY: release-mark-data
+release-mark-data:
+	node src/main/node/release/data-changes.mjs mark
+
 .PHONY: db-bootstrap
 db-bootstrap:
 	@node src/main/node/db/bootstrap.mjs

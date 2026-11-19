@@ -1,164 +1,104 @@
 /**
- * Local semantic-release plugin that adds CPIC-specific content to the release notes:
+ * Local semantic-release plugin for CPIC releases. It does not use the DB: releases are cut (league-servers
+ * cpic/release.sh) before the production DB is reloaded with the new data, so the DB doesn't have the release's data
+ * changes yet. Those are added at deploy time instead:
  *
- * 1. a "Data Changes" table of every change_log entry that hasn't been deployed in a release yet
- * 2. a link to the full DB export for the release
+ * 1. this plugin creates the GitHub release as a draft (via @semantic-release/github's draftRelease option) with the
+ *    commit notes and the full DB export link
+ * 2. deploy (league-servers cpic/deploy.sh) reloads the production DB, lists its unreleased change_log entries
+ *    (data-changes.mjs), adds them to the draft and publishes it (publish-release.mjs), then marks them released
  *
- * Unreleased change_log entries trigger a release on their own (see analyzeCommits), so data-only updates don't
- * need a "feat:" commit.
- *
- * Before the release commit, it regenerates data.tsv (make data-changelog) so @semantic-release/git commits it.
- *
- * After the release is published, the listed change_log entries are recorded in the change_log_release ledger so
- * they won't show up in the next release's notes.
+ * The plugin also triggers a release when cpic-support-files has new commits since the last release, so data-only
+ * updates don't need a "feat:" commit. The cpic-support-files commit each release was cut from is recorded in
+ * cpic-support-files.sha, committed by @semantic-release/git.
  *
  * semantic-release concatenates the output of every plugin's generateNotes step in plugin order, so this must be
- * listed after @semantic-release/release-notes-generator in the "release" config.
- *
- * The DB connection uses the same env vars as the Java code (CPIC_HOST, CPIC_USER, CPIC_PASS, CPIC_DB, CPIC_SCHEMA).
+ * listed after @semantic-release/release-notes-generator, and before @semantic-release/git so the prepare step runs
+ * first.
  */
 import { execFile } from 'node:child_process';
-import { access } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
-import pg from 'pg';
 
 const execFileAsync = promisify(execFile);
-const JAR_PATH = 'build/libs/CpicData-all.jar';
 
 const DB_EXPORT_BASE_URL = 'https://files.cpicpgx.org/data/database';
-
-const UNRELEASED_CHANGES_SQL = `
-    select to_char(date, 'YYYY-MM-DD') as date, type, entityname, note
-    from change_log_view
-    where deployedrelease is null
-    order by date desc, type, entityname, note`;
-
-const RECORD_RELEASE_SQL = `
-    insert into change_log_release (type, entityid, date, note, deployedrelease)
-    select distinct on (type, coalesce(entityid, ''), date, note) type, entityid, date, note, $1
-    from change_log
-    where deployedrelease is null
-    on conflict do nothing`;
-
-const STAMP_CHANGE_LOG_SQL = `update change_log set deployedrelease = $1 where deployedrelease is null`;
+const SUPPORT_FILES_DIR = 'cpic-support-files';
+export const SUPPORT_FILES_SHA_FILE = 'cpic-support-files.sha';
+export const DB_EXPORT_PREFIX = 'Full DB export available:';
 
 /**
  * Must match the file name produced by `make upload` (cpic_db_dump-$(git describe --tags).sql.gz).
  */
 export const dbExportUrl = (gitTag) => `${DB_EXPORT_BASE_URL}/cpic_db_dump-${gitTag}.sql.gz`;
 
-const withDb = async (fn) => {
-  const schema = process.env.CPIC_SCHEMA ?? 'cpic';
-  const client = new pg.Client({
-    host: process.env.CPIC_HOST ?? 'localhost',
-    user: process.env.CPIC_USER ?? 'cpic',
-    password: process.env.CPIC_PASS ?? '',
-    database: process.env.CPIC_DB ?? 'cpic',
-    options: `-c search_path=${schema}`,
-    application_name: 'cpic-data release',
-  });
-  await client.connect();
-  try {
-    return await fn(client);
-  } finally {
-    await client.end();
-  }
-};
+const git = async (cwd, ...args) => (await execFileAsync('git', args, { cwd })).stdout.trim();
 
-const escapeCell = (text) => (text ?? '')
-  .replace(/\\/g, '\\\\')
-  .replace(/\|/g, '\\|')
-  .replace(/\r?\n/g, '<br>')
-  .trim();
-
-export const formatDataChanges = (rows) => {
-  if (rows.length === 0) {
-    return '';
-  }
-  const lines = [
-    '### Data Changes',
-    '',
-    '| Date of Change | Type of Data | Subject | Note of Change |',
-    '| --- | --- | --- | --- |',
-    ...rows.map((r) => `| ${[r.date, r.type, r.entityname, r.note].map(escapeCell).join(' | ')} |`),
-  ];
-  return lines.join('\n');
-};
+const supportFilesHead = (cwd) => git(path.join(cwd, SUPPORT_FILES_DIR), 'rev-parse', 'HEAD');
 
 /**
- * Fail fast (including in dry-run) if the DB isn't reachable or hasn't been migrated to have the release ledger.
+ * The cpic-support-files commit recorded by the given release, or null if that release didn't record one.
  */
-export async function verifyConditions(pluginConfig, { cwd, logger }) {
+const recordedSupportFilesSha = async (cwd, gitTag) => {
   try {
-    await access(path.join(cwd, JAR_PATH));
+    return (await git(cwd, 'show', `${gitTag}:${SUPPORT_FILES_SHA_FILE}`)) || null;
   } catch {
-    throw new Error(`${JAR_PATH} not found; run "make compile" before releasing so data.tsv can be exported`);
+    return null;
   }
+};
+
+export async function verifyConditions(pluginConfig, { cwd }) {
   try {
-    await withDb((db) => db.query('select 1 from change_log_release limit 1'));
-  } catch (e) {
-    throw new Error(`Cannot read change_log_release from the CPIC DB; is it running and migrated (make db-migrate)? ${e.message}`);
+    await supportFilesHead(cwd);
+  } catch {
+    throw new Error(`${SUPPORT_FILES_DIR} is not a git checkout in ${cwd}; run "make dev-init"`);
   }
-  logger.log('CPIC DB is reachable and has the change_log_release ledger');
 }
 
 /**
- * Triggers a release when there are unreleased change_log entries, even if there are no releasable commits.
- * semantic-release uses the highest release type returned by any analyzeCommits plugin, so a "feat:" or breaking
- * commit still wins over this. The release type defaults to "minor" (what "feat: data update" commits used to give)
- * and can be set with the plugin option "dataReleaseType".
+ * Triggers a release when cpic-support-files has commits since the one recorded by the last release. semantic-release
+ * uses the highest release type returned by any analyzeCommits plugin, so a "feat:" or breaking commit still wins.
+ * The release type defaults to "minor" (what "feat: data update" commits used to give) and can be set with the plugin
+ * option "dataReleaseType".
  */
-export async function analyzeCommits(pluginConfig, { logger }) {
+export async function analyzeCommits(pluginConfig, { cwd, lastRelease, logger }) {
   const releaseType = pluginConfig.dataReleaseType ?? 'minor';
   if (!['patch', 'minor', 'major'].includes(releaseType)) {
     throw new Error(`Invalid dataReleaseType "${releaseType}", must be patch, minor, or major`);
   }
-  const { rows } = await withDb((db) => db.query('select count(*)::int as n from change_log where deployedrelease is null'));
-  const count = rows[0].n;
-  if (count === 0) {
-    logger.log('No unreleased change_log entries');
+  if (!lastRelease?.gitTag) {
     return null;
   }
-  logger.log('Found %d unreleased change_log entries, so this is at least a %s release', count, releaseType);
+  const recorded = await recordedSupportFilesSha(cwd, lastRelease.gitTag);
+  if (!recorded) {
+    logger.log('%s did not record a %s commit, so data changes cannot trigger this release', lastRelease.gitTag, SUPPORT_FILES_DIR);
+    return null;
+  }
+  const supportFilesDir = path.join(cwd, SUPPORT_FILES_DIR);
+  let count;
+  try {
+    count = Number(await git(supportFilesDir, 'rev-list', '--count', `${recorded}..HEAD`));
+  } catch {
+    throw new Error(`${SUPPORT_FILES_DIR} doesn't have commit ${recorded} from ${lastRelease.gitTag}; fetch it first`);
+  }
+  if (count === 0) {
+    logger.log('No %s commits since %s', SUPPORT_FILES_DIR, lastRelease.gitTag);
+    return null;
+  }
+  logger.log('Found %d %s commits since %s, so this is at least a %s release', count, SUPPORT_FILES_DIR, lastRelease.gitTag, releaseType);
   return releaseType;
 }
 
-export async function generateNotes(pluginConfig, { nextRelease, logger }) {
-  const { rows } = await withDb((db) => db.query(UNRELEASED_CHANGES_SQL));
-  logger.log('Found %d unreleased change_log entries', rows.length);
-  return [
-    formatDataChanges(rows),
-    `Full DB export available: ${dbExportUrl(nextRelease.gitTag)}`,
-  ].filter(Boolean).join('\n\n');
+export async function generateNotes(pluginConfig, { nextRelease }) {
+  return `${DB_EXPORT_PREFIX} ${dbExportUrl(nextRelease.gitTag)}`;
 }
 
 /**
- * Regenerates data.tsv from the DB so @semantic-release/git includes it in the release commit. Must be listed before
- * @semantic-release/git, since prepare steps run in plugin order. Skipped in dry-run.
+ * Records the cpic-support-files commit this release was cut from, for the next release's analyzeCommits.
  */
 export async function prepare(pluginConfig, { cwd, logger }) {
-  logger.log('Exporting data.tsv (make data-changelog)');
-  await execFileAsync('make', ['data-changelog'], { cwd });
-}
-
-/**
- * Runs only after the release has been published (never in dry-run), so a failed release leaves entries unreleased.
- * This must happen before `make archive` so the published dump has the deployed release recorded.
- */
-export async function success(pluginConfig, { nextRelease, logger }) {
-  const tag = nextRelease.gitTag;
-  const count = await withDb(async (db) => {
-    await db.query('begin');
-    try {
-      await db.query(RECORD_RELEASE_SQL, [tag]);
-      const result = await db.query(STAMP_CHANGE_LOG_SQL, [tag]);
-      await db.query('commit');
-      return result.rowCount;
-    } catch (e) {
-      await db.query('rollback');
-      throw e;
-    }
-  });
-  logger.log('Marked %d change_log entries as deployed in %s', count, tag);
+  const sha = await supportFilesHead(cwd);
+  await writeFile(path.join(cwd, SUPPORT_FILES_SHA_FILE), `${sha}\n`);
+  logger.log('Recorded %s commit %s in %s', SUPPORT_FILES_DIR, sha, SUPPORT_FILES_SHA_FILE);
 }

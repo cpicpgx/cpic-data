@@ -45,7 +45,12 @@
       ],
       "./src/main/node/release/release-notes.mjs",
       "@semantic-release/changelog",
-      "@semantic-release/github",
+      [
+        "@semantic-release/github",
+        {
+          "draftRelease": true
+        }
+      ],
       "@semantic-release/npm",
       [
         "@semantic-release/git",
@@ -53,7 +58,7 @@
           "assets": [
             "CHANGELOG.md",
             "package.json",
-            "data.tsv"
+            "cpic-support-files.sha"
           ]
         }
       ]
