@@ -25,6 +25,7 @@ public class ChangelogExporter extends BaseExporter {
             exporter.export();
         } catch (Exception e) {
             sf_logger.error("Error exporting changelog", e);
+            System.exit(1);
         }
     }
 
@@ -36,10 +37,11 @@ public class ChangelogExporter extends BaseExporter {
     @Override
     public void export() throws Exception {
         Path filePath = this.directory.resolve(FILE_NAME);
+        // query before opening the file so a DB failure doesn't truncate the existing data.tsv
         try (
-                FileWriter fileWriter = new FileWriter(filePath.toFile());
                 Connection conn = ConnectionFactory.newConnection();
                 ResultSet rs = conn.prepareStatement(SQL_STMT).executeQuery();
+                FileWriter fileWriter = new FileWriter(filePath.toFile());
                 CSVPrinter printer = CSVFormat.TDF.builder()
                         .setHeader(rs)
                         .setQuote(null)
