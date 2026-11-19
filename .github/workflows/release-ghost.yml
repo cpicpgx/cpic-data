@@ -78,8 +78,16 @@ jobs:
             gfm: true,
             breaks: false
           });
+          // the heredoc is quoted so shell variables are not expanded here; read release info from the event instead
+          const version = event.release.name || event.release.tag_name;
+          const releaseUrl = event.release.html_url;
+          const escapeHtml = (text) => text
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
           const html = [
-            '<p><a href="https://github.com/cpic/cpic-data/releases/tag/$CPIC_VERSION">Version $CPIC_VERSION</a> has been released</p>',
+            `<p><a href="${escapeHtml(releaseUrl)}">Version ${escapeHtml(version)}</a> has been released</p>`,
             '<h3>Changelog</h3>',
             marked.parse(demotedReleaseBody)
           ].join('\n');
