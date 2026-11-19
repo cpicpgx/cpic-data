@@ -98,3 +98,7 @@ Managed by Flyway; 79 versioned migration SQL files in `src/main/resources/db/mi
 ### Adding a New Data Type
 
 The typical pattern: create a `*Workbook` class in `workbook/`, a `*Importer` in `importer/` extending `BaseDirectoryImporter`, and a corresponding `*Exporter` in `exporter/`. Add a Flyway migration for any schema changes, then wire the new importer into `DataImport.java` and add a `make import-*` target.
+
+### Releasing
+
+`pnpm release` (semantic-release) runs locally against the local DB. Unreleased `change_log` rows trigger at least a minor release on their own, so data-only updates don't need a `feat:` commit. The local plugin `src/main/node/release/release-notes.mjs` appends a "Data Changes" table (every `change_log` row whose `deployedrelease` is null) and the full DB export link to the generated notes. In the `prepare` step, it runs `make data-changelog` so the release commit includes an updated `data.tsv` (the JAR must already be built). After the GitHub release is published, it records those rows in the `change_log_release` ledger. Importers delete and re-insert `change_log` rows, and a trigger restores `deployedrelease` from the ledger. Run `make archive` after the release so the uploaded dump matches the link and includes the ledger.

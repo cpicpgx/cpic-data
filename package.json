@@ -43,10 +43,20 @@
           }
         }
       ],
+      "./src/main/node/release/release-notes.mjs",
       "@semantic-release/changelog",
       "@semantic-release/github",
       "@semantic-release/npm",
-      "@semantic-release/git"
+      [
+        "@semantic-release/git",
+        {
+          "assets": [
+            "CHANGELOG.md",
+            "package.json",
+            "data.tsv"
+          ]
+        }
+      ]
     ],
     "ci": false
   },
