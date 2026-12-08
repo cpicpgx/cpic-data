@@ -1,7 +1,6 @@
 package org.cpicpgx;
 
 import org.apache.commons.cli.*;
-import org.apache.poi.sl.draw.geom.Guide;
 import org.cpicpgx.importer.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
