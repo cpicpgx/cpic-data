@@ -56,7 +56,7 @@ dependencies {
     // Source: https://mvnrepository.com/artifact/javax.xml.bind/jaxb-api
     implementation group: 'javax.xml.bind', name: 'jaxb-api', version: '2.3.1'
     // Source: https://mvnrepository.com/artifact/com.squareup.okhttp3/okhttp
-    implementation group: 'com.squareup.okhttp3', name: 'okhttp', version: '4.12.0'
+    implementation group: 'com.squareup.okhttp3', name: 'okhttp', version: '5.5.1'
     // Source: https://mvnrepository.com/artifact/io.github.cdimascio/dotenv-java
     implementation 'io.github.cdimascio:dotenv-java:3.2.0'
 

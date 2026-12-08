@@ -5,7 +5,7 @@ import okhttp3.Request;
 import okhttp3.Response;
 import org.cpicpgx.exception.NotFoundException;
 
-import javax.annotation.Nullable;
+import javax.annotation.Nonnull;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,7 +15,7 @@ public class HttpUtils {
   private static final String sf_clinpgxUrl = "https://api.clinpgx.org/v1/";
   public static final int API_WAIT_TIME = 2100;
 
-  @Nullable
+  @Nonnull
   public static String apiRequest(OkHttpClient client, String url) throws IOException, NotFoundException {
     return apiRequest(client, url, null);
   }
@@ -27,7 +27,7 @@ public class HttpUtils {
    * @param headers HTTP headers to include in request
    * @return the response data as a String
    */
-  @Nullable
+  @Nonnull
   public static String apiRequest(OkHttpClient client, String url, Map<String,String> headers) throws IOException, NotFoundException {
     Request.Builder builder = new Request.Builder().url(url).method("GET", null);
     if (headers != null) {
@@ -45,9 +45,6 @@ public class HttpUtils {
         } else {
           throw new IOException("Unexpected response " + response);
         }
-      }
-      if (response.body() == null) {
-        return null;
       }
       return response.body().string();
     }
