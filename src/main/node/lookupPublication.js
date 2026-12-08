@@ -12,7 +12,7 @@ const updatePublication = async (pmid) => {
   console.log(`writing to DB: ${process.env.PGHOST}`);
 
   const response = await axios.get(
-    'https://api.clinpgx.org/v1/preview/data/literature/',
+    'https://api.clinpgx.org/v1/data/literature',
     {params: {view: 'base', "crossReferences.resourceId": pmid, 'crossReferences.resource': 'PubMed'}});
   const lit = response.data.data[0];
   lit.pmid = pmid;
