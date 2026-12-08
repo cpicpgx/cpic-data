@@ -128,7 +128,7 @@ public class RowWrapper {
             return TextUtils.normalize(cellValue.getStringValue());
           case NUMERIC:
             if (DateUtil.isCellDateFormatted(cell)) {
-              return cellValue.getStringValue();
+              return DATE_FORMAT.format(DateUtil.getJavaDate(cellValue.getNumberValue()));
             } else {
               if (roundNumerics) {
                 return String.valueOf(Math.round(cellValue.getNumberValue()));

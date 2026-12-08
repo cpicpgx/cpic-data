@@ -1,5 +1,9 @@
 package org.cpicpgx.util;
 
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellStyle;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -97,6 +101,22 @@ public class RowWrapperTest {
       RowWrapper row = workbook.getRow(2);
       assertEquals(Long.valueOf(3), row.getNullableLong(1));
       assertNull(row.getNullableLong(3));
+    }
+  }
+
+  @Test
+  public void testGetNullableTextDateFormula() throws IOException {
+    try (XSSFWorkbook workbook = new XSSFWorkbook()) {
+      CellStyle dateStyle = workbook.createCellStyle();
+      dateStyle.setDataFormat(workbook.getCreationHelper().createDataFormat().getFormat("m/d/yy"));
+
+      Row row = workbook.createSheet().createRow(0);
+      Cell cell = row.createCell(0);
+      cell.setCellFormula("DATE(2018,11,11)");
+      cell.setCellStyle(dateStyle);
+
+      RowWrapper wrapper = new RowWrapper(row, workbook.getCreationHelper().createFormulaEvaluator());
+      assertEquals("11/11/18", wrapper.getNullableText(0));
     }
   }
 
