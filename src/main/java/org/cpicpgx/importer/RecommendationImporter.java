@@ -4,7 +4,6 @@ import com.google.gson.Gson;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.WordUtils;
-import org.apache.logging.log4j.util.Strings;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.cpicpgx.db.LookupMethod;
 import org.cpicpgx.exception.NotFoundException;
@@ -142,7 +141,7 @@ public class RecommendationImporter extends BaseDirectoryImporter {
                 if (dbHarness.getGenes().size() == 1 && !implIdxMap.isEmpty()) {
                   throw new RuntimeException("More than one implication column for single-gene guideline");
                 }
-                implIdxMap.put(j, Strings.EMPTY);
+                implIdxMap.put(j, StringUtils.EMPTY);
               }
             } else if (asMatch.matches()) {
               if (asMatch.group(1) != null) {
@@ -374,8 +373,8 @@ public class RecommendationImporter extends BaseDirectoryImporter {
 
         this.insertStmt.setLong(1, guidelineId);
         this.insertStmt.setString(2, drugId);
-        if (implication.containsKey(Strings.EMPTY)) {
-          this.insertStmt.setString(3, gson.toJson(implication.get(Strings.EMPTY)));
+        if (implication.containsKey(StringUtils.EMPTY)) {
+          this.insertStmt.setString(3, gson.toJson(implication.get(StringUtils.EMPTY)));
         } else {
           this.insertStmt.setString(3, gson.toJson(implication));
         }

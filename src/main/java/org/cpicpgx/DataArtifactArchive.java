@@ -1,7 +1,6 @@
 package org.cpicpgx;
 
 import org.apache.commons.cli.*;
-import org.checkerframework.checker.units.qual.C;
 import org.cpicpgx.exporter.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
