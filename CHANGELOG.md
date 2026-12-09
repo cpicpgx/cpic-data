@@ -1,3 +1,153 @@
+## 1.61.0 (2026-10-26)
+
+* feat: add "subjectsobserved" to the allele_frequency table ([2ba3b16](https://github.com/cpicpgx/cpic-data/commit/2ba3b16))
+* feat: remove Notes tab from frequency files ([97b23d7](https://github.com/cpicpgx/cpic-data/commit/97b23d7))
+* fix: fix a role granting bug when applying db migrations ([b6a8820](https://github.com/cpicpgx/cpic-data/commit/b6a8820))
+* fix: only write FrequencyCreator rows when there is data to write ([63208fb](https://github.com/cpicpgx/cpic-data/commit/63208fb))
+* fix: show proper number format in frequency sheets ([ec74726](https://github.com/cpicpgx/cpic-data/commit/ec74726))
+* chore: IDEA config ([daa5b7e](https://github.com/cpicpgx/cpic-data/commit/daa5b7e))
+* chore: update GitHub actions ([97fa511](https://github.com/cpicpgx/cpic-data/commit/97fa511))
+* chore: upgrade Flyway to 13.10.0 ([7f625fa](https://github.com/cpicpgx/cpic-data/commit/7f625fa))
+* chore: upgrade to Java 25, Gradle 9, and Node 24 ([7caca3d](https://github.com/cpicpgx/cpic-data/commit/7caca3d))
+
+## <small>1.60.1 (2026-08-12)</small>
+
+* fix: fix parameters and queries in DB functions ([4b87330](https://github.com/cpicpgx/cpic-data/commit/4b87330)), closes [#51](https://github.com/cpicpgx/cpic-data/issues/51)
+
+## 1.60.0 (2026-08-08)
+
+* feat: add new action for publishing release notes to the blog ([2dd0efd](https://github.com/cpicpgx/cpic-data/commit/2dd0efd))
+* feat: add support for pre-computed frequency loading in AlleleFrequencyImporter ([641e2e5](https://github.com/cpicpgx/cpic-data/commit/641e2e5))
+* feat: change FrequencyCreator to use all single-position alleles ([ec19a03](https://github.com/cpicpgx/cpic-data/commit/ec19a03))
+* feat: data update ([4aedcd7](https://github.com/cpicpgx/cpic-data/commit/4aedcd7))
+* feat: data update ([693a2ee](https://github.com/cpicpgx/cpic-data/commit/693a2ee))
+* chore: conventional commit config update ([884f605](https://github.com/cpicpgx/cpic-data/commit/884f605))
+* fix: allow dip-phen for genes without ehrpriority ([0fc8129](https://github.com/cpicpgx/cpic-data/commit/0fc8129))
+* fix: avoid possible divide by 0 error ([9620d7b](https://github.com/cpicpgx/cpic-data/commit/9620d7b))
+* fix: change function names to use clinpgx instead of pharmgkb ([40c1514](https://github.com/cpicpgx/cpic-data/commit/40c1514))
+* fix: fix data log ([34d808d](https://github.com/cpicpgx/cpic-data/commit/34d808d))
+* fix: fix frequency collection bug in FrequencyCreator ([6748a17](https://github.com/cpicpgx/cpic-data/commit/6748a17))
+* fix: improve performance for frequency export ([51a5da1](https://github.com/cpicpgx/cpic-data/commit/51a5da1))
+
+## <small>1.59.1 (2026-06-18)</small>
+
+* fix: data fix for RYR1 ([35a0eac](https://github.com/cpicpgx/cpic-data/commit/35a0eac))
+
+## 1.59.0 (2026-06-17)
+
+* fix: add db role grant to bootstrap script ([55654dd](https://github.com/cpicpgx/cpic-data/commit/55654dd))
+* fix: fix bug when loading phenotype history ([68f83bb](https://github.com/cpicpgx/cpic-data/commit/68f83bb))
+* fix: fix the FrequencyCalculator to use the new Frequency data structure and not aggregate allelels ([cb0d892](https://github.com/cpicpgx/cpic-data/commit/cb0d892))
+* fix: stop polling PharmVar IDs on every deployment ([72e2d4a](https://github.com/cpicpgx/cpic-data/commit/72e2d4a))
+* feat: add docs for coding agents ([7d88a8b](https://github.com/cpicpgx/cpic-data/commit/7d88a8b))
+* feat: add task for dumping changelog ([bab9763](https://github.com/cpicpgx/cpic-data/commit/bab9763))
+* feat: data update ([e4b6c9c](https://github.com/cpicpgx/cpic-data/commit/e4b6c9c))
+* feat: new CYP2D6 allele ([5376d83](https://github.com/cpicpgx/cpic-data/commit/5376d83))
+* feat: new CYP3A5 and NUDT15 alleles ([1751dc1](https://github.com/cpicpgx/cpic-data/commit/1751dc1))
+* feat: ondansetron guideline update ([f7ea077](https://github.com/cpicpgx/cpic-data/commit/f7ea077))
+
+## 1.58.0 (2026-05-14)
+
+* feat: support "Retired" pairs and update peginterferon guideline data ([079f962](https://github.com/cpicpgx/cpic-data/commit/079f962))
+
+## 1.57.0 (2026-05-12)
+
+* feat: add change log import for phenotype files ([c45a659](https://github.com/cpicpgx/cpic-data/commit/c45a659))
+* feat: add thiopurines correction PDF as supplement to publication ([0b72e64](https://github.com/cpicpgx/cpic-data/commit/0b72e64))
+* feat: data update ([2a1c6ba](https://github.com/cpicpgx/cpic-data/commit/2a1c6ba))
+* fix: fix bug in gene resource importer to handle PharmGKB ID correctly ([335e6c5](https://github.com/cpicpgx/cpic-data/commit/335e6c5))
+
+## 1.56.0 (2026-05-01)
+
+* feat: data update ([8c93ddd](https://github.com/cpicpgx/cpic-data/commit/8c93ddd))
+* fix: fix PharmVar API usage ([c82da7c](https://github.com/cpicpgx/cpic-data/commit/c82da7c))
+
+## 1.55.0 (2026-03-13)
+
+* fix: change guideline links to clinpgx.org ([cb71681](https://github.com/cpicpgx/cpic-data/commit/cb71681))
+* fix: more URL changes to clinpgx.org ([5ee5faf](https://github.com/cpicpgx/cpic-data/commit/5ee5faf))
+* fix: remove NUDT15*2 from allele definitions file ([866edda](https://github.com/cpicpgx/cpic-data/commit/866edda))
+* fix: rename pgkbcalevel to clinpgxlevel ([f957c58](https://github.com/cpicpgx/cpic-data/commit/f957c58))
+* fix: update thiopurine recommendation files ([c26148d](https://github.com/cpicpgx/cpic-data/commit/c26148d))
+* chore: remove data source config ([8b3e81c](https://github.com/cpicpgx/cpic-data/commit/8b3e81c))
+* feat: convert PharmGKB references to ClinPGx ([333ef5d](https://github.com/cpicpgx/cpic-data/commit/333ef5d))
+* feat: CYP2C19 allele definition update from PharmVar ([73637d1](https://github.com/cpicpgx/cpic-data/commit/73637d1))
+
+## 1.54.0 (2026-02-04)
+
+* fix: change command for exporting data change log ([0d0ba19](https://github.com/cpicpgx/cpic-data/commit/0d0ba19))
+* feat: data update ([48c94f7](https://github.com/cpicpgx/cpic-data/commit/48c94f7))
+
+## <small>1.53.2 (2025-10-28)</small>
+
+* fix: updated to the correct NAT2 allele definition list ([b62dd20](https://github.com/cpicpgx/cpic-data/commit/b62dd20))
+
+## <small>1.53.1 (2025-10-27)</small>
+
+* fix: corrected c.930 allele in MT-RNR1 from A>G to G>A ([583fd18](https://github.com/cpicpgx/cpic-data/commit/583fd18))
+
+## 1.53.0 (2025-10-20)
+
+* chore: update dependencies ([c34e679](https://github.com/cpicpgx/cpic-data/commit/c34e679))
+* feat: data update from PharmVar 6.2.17 ([a2f3d34](https://github.com/cpicpgx/cpic-data/commit/a2f3d34))
+
+## 1.52.0 (2025-09-26)
+
+* feat: data changes for NAT2-hydralazine ([f6311e5](https://github.com/cpicpgx/cpic-data/commit/f6311e5))
+* chore: update PharmGKB API to ClinPGx API ([584329c](https://github.com/cpicpgx/cpic-data/commit/584329c))
+
+## 1.51.0 (2025-09-08)
+
+* feat: add flowchart link to hydralazine ([4c3ad8f](https://github.com/cpicpgx/cpic-data/commit/4c3ad8f))
+* feat: move file deployment utilities and add image listing ([4707e96](https://github.com/cpicpgx/cpic-data/commit/4707e96))
+* fix: allow guideline import without PMID ([ea40fa8](https://github.com/cpicpgx/cpic-data/commit/ea40fa8))
+
+## 1.50.0 (2025-08-26)
+
+* feat: allow import of CDS files in new format ([7f129a7](https://github.com/cpicpgx/cpic-data/commit/7f129a7))
+* feat: data update ([bca3c14](https://github.com/cpicpgx/cpic-data/commit/bca3c14))
+* fix: fix changelog export format ([2c00c2a](https://github.com/cpicpgx/cpic-data/commit/2c00c2a))
+
+## 1.49.0 (2025-08-21)
+
+* fix: fix problem with CI action ([cb614e0](https://github.com/cpicpgx/cpic-data/commit/cb614e0))
+* fix: remove outdated publication "supplements" ([8b7b7d6](https://github.com/cpicpgx/cpic-data/commit/8b7b7d6))
+* feat: update flyway dependency ([bfb413b](https://github.com/cpicpgx/cpic-data/commit/bfb413b))
+
+## 1.48.0 (2025-08-13)
+
+* feat: add ClinPGx guideline ID ([7d707d4](https://github.com/cpicpgx/cpic-data/commit/7d707d4))
+* feat: add make task for getting stats ([0e8ad40](https://github.com/cpicpgx/cpic-data/commit/0e8ad40))
+* feat: move data changelog exporter to java from node ([215eb77](https://github.com/cpicpgx/cpic-data/commit/215eb77))
+* fix: add gene symbol prefix to phenotype column in gene CDS files ([27f7a75](https://github.com/cpicpgx/cpic-data/commit/27f7a75))
+* fix: fix db-refresh make task ([e33eb81](https://github.com/cpicpgx/cpic-data/commit/e33eb81))
+* fix: set time zone on DB connection ([bcc7126](https://github.com/cpicpgx/cpic-data/commit/bcc7126))
+
+## 1.47.0 (2025-06-17)
+
+* feat: data update from PharmVar 6.2.8 ([99bf586](https://github.com/cpicpgx/cpic-data/commit/99bf586))
+
+## 1.46.0 (2025-05-30)
+
+* feat: data update from PharmVar 6.2.7 ([41556df](https://github.com/cpicpgx/cpic-data/commit/41556df))
+
+## 1.45.0 (2025-05-14)
+
+* feat: data update from PharmVar 6.2.5 ([dc1cb47](https://github.com/cpicpgx/cpic-data/commit/dc1cb47))
+* feat: new report for reporting stats ([b1b908b](https://github.com/cpicpgx/cpic-data/commit/b1b908b))
+* fix: fix GitHub stats gathering ([99b4390](https://github.com/cpicpgx/cpic-data/commit/99b4390))
+
+## 1.44.0 (2025-03-08)
+
+* feat: data update for new NUDT15 allele from PharmVar v6.2.2 ([f7ae753](https://github.com/cpicpgx/cpic-data/commit/f7ae753))
+* chore: dependency updates ([6cf4393](https://github.com/cpicpgx/cpic-data/commit/6cf4393))
+* chore: IDEA config ([6705f89](https://github.com/cpicpgx/cpic-data/commit/6705f89))
+* chore: update logo resources for new app versions ([8909f7c](https://github.com/cpicpgx/cpic-data/commit/8909f7c))
+* fix: change definition of guideline_summary_view ([a846c38](https://github.com/cpicpgx/cpic-data/commit/a846c38))
+* fix: change dip-phen file "change log" tab to "generated" ([2073924](https://github.com/cpicpgx/cpic-data/commit/2073924))
+* fix: fix registering new alleles in function file that are NOT just gene duplications ([4105dd8](https://github.com/cpicpgx/cpic-data/commit/4105dd8))
+* docs: update clinvar docs ([8811b0a](https://github.com/cpicpgx/cpic-data/commit/8811b0a))
+
 ## [1.43.0](https://github.com/cpicpgx/cpic-data/compare/v1.42.3...v1.43.0) (2024-11-05)
 
 

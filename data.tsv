@@ -1,7 +1,205 @@
 Date of Change	Type of Data	Subject	Note of Change
+2026-08-03	ALLELE_DEFINITION	CYP2C19	added *43-*52; *2 core allele definition changed, see Notes tab row 12
+2026-07-19	FREQUENCY	NAT2	file created
+2026-07-09	ALLELE_DEFINITION	CYP2C9	added *89-*94
+2026-06-16	ALLELE_DEFINITION	RYR1	added c.1390C>A, c.7123G>C, c.7625G>A, c.13502C>T, c.4055C>G, c.4999C>T, c.9353C>T
+2026-06-16	FREQUENCY	RYR1	added c.1390C>A, c.7123G>C, c.7625G>A, c.13502C>T, c.4055C>G, c.4999C>T, c.9353C>T
+2026-06-15	PAIR		Updated pairs for Ondansetron guideline update
+2026-06-12	ALLELE_FUNCTION_REFERENCE	RYR1	changed Allele Clinical Functional Status: c.7036G>A (p.Val2346Met), c.10100A>G (p.Lys3367Arg), c.6612C>G (p.His2204Gln) to Uncertain function; c.455C>A (p.Ala152Asp), c.1024G>A (p.Glu342Lys), c.6599C>T (p.Ala2200Val), c.6757C>T (p.His2253Tyr), c.8189A>G (p.Asp2730Gly), c.11958C>G (p.Asp3986Glu), c.7292A>T p.(Asp2431Val) to MH associated; added c.1390C>A, c.7123G>C, c.7625G>A, c.13502C>T, c.4055C>G, c.4999C>T, c.9353C>T
+2026-06-05	ALLELE_DEFINITION	CYP2D6	added *186
+2026-06-05	ALLELE_DEFINITION	CYP3A5	*10 and *11 allele added
+2026-06-05	ALLELE_DEFINITION	NUDT15	added *22-*23
+2026-05-14	PAIR		[amitriptyline-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[amoxapine-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[atenolol-ADRB1] CA Level: none >> 4
+2026-05-14	PAIR		[atenolol-GRK4] CA Level: none >> 3
+2026-05-14	PAIR		[avatrombopag-CYP2C9] PGx Testing: none >> Informative PGx
+2026-05-14	PAIR		[brexpiprazole-CYP2D6] CA Level: none >> 3
+2026-05-14	PAIR		[capecitabine-DPYD] PGx Testing: Testing Recommended >> Testing Required
+2026-05-14	PAIR		[carglumic acid-NAGS] PGx Testing: Testing Required >> none
+2026-05-14	PAIR		[carvedilol-ADRB1] CA Level: none >> 3
+2026-05-14	PAIR		[carvedilol-ADRB2] CA Level: none >> 3
+2026-05-14	PAIR		[carvedilol-CYP2D6] CA Level: none >> 3
+2026-05-14	PAIR		[carvedilol-CYP2D6] PGx Testing: none >> Informative PGx
+2026-05-14	PAIR		[citalopram-CYP2D6] PGx Testing: Informative PGx >> No Clinical PGx
+2026-05-14	PAIR		[clobazam-CYP2C19] CA Level: 3 >> 2A
+2026-05-14	PAIR		[clomipramine-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[darifenacin-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[daunorubicin-SLC28A3] CA Level: none >> 2B
+2026-05-14	PAIR		[desipramine-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[dexlansoprazole-CYP2C19] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[dextromethorphan-CYP2D6] CA Level: 3 >> 1B
+2026-05-14	PAIR		[diazepam-CYP2C19] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[dibekacin-MT-RNR1] CA Level: 1A >> none
+2026-05-14	PAIR		[dolutegravir-UGT1A1] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[donepezil-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[doxepin-CYP2C19] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[doxepin-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[doxorubicin-SLC28A3] CA Level: none >> 2B
+2026-05-14	PAIR		[duloxetine-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[efavirenz-CYP2B6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[elagolix-SLCO1B1] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[enflurane-CACNA1S] PGx Testing: Actionable PGx >> none
+2026-05-14	PAIR		[enflurane-RYR1] PGx Testing: Actionable PGx >> none
+2026-05-14	PAIR		[escitalopram-CYP2C19] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[esomeprazole-CYP2C19] PGx Testing: Actionable PGx >> No Clinical PGx
+2026-05-14	PAIR		[fesoterodine-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[flibanserin-CYP2C9] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[flibanserin-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[fluorouracil-DPYD] PGx Testing: Actionable PGx >> Testing Required
+2026-05-14	PAIR		[galantamine-CYP2D6] PGx Testing: Informative PGx >> No Clinical PGx
+2026-05-14	PAIR		[hormonal contraceptives for systemic use-F5] CA Level: 1A >> 2B
+2026-05-14	PAIR		[hydralazine-NAT2] CA Level: 3 >> 1A
+2026-05-14	PAIR		[imipramine-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[isoniazid-NAT2] PGx Testing: none >> Informative PGx
+2026-05-14	PAIR		[lansoprazole-CYP2C19] PGx Testing: none >> Informative PGx
+2026-05-14	PAIR		[lapatinib-HLA-DQA1] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[lapatinib-HLA-DRB1] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[mafenide-G6PD] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[meloxicam-CYP2C9] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[metoclopramide-CYB5R1] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[metoclopramide-CYB5R2] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[metoclopramide-CYB5R3] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[metoclopramide-CYB5R4] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[metoprolol-ADRB1] CA Level: none >> 3
+2026-05-14	PAIR		[metoprolol-CYP2D6] CA Level: none >> 1A
+2026-05-14	PAIR		[metoprolol-CYP2D6] PGx Testing: none >> Informative PGx
+2026-05-14	PAIR		[metoprolol-GRK4] CA Level: none >> 3
+2026-05-14	PAIR		[mirabegron-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[modafinil-CYP2D6] PGx Testing: Actionable PGx >> none
+2026-05-14	PAIR		[nebivolol-CYP2D6] PGx Testing: none >> No Clinical PGx
+2026-05-14	PAIR		[neomycin-MT-RNR1] CA Level: 3 >> 1A
+2026-05-14	PAIR		[neomycin-MT-RNR1] PGx Testing: none >> Actionable PGx
+2026-05-14	PAIR		[netilmicin-MT-RNR1] CA Level: 1A >> none
+2026-05-14	PAIR		[nilotinib-UGT1A1] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[norfloxacin-G6PD] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[nortriptyline-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[omeprazole-CYP2C19] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[ondansetron-CYP2D6] PGx Testing: Informative PGx >> No Clinical PGx
+2026-05-14	PAIR		[palonosetron-CYP2D6] PGx Testing: Informative PGx >> No Clinical PGx
+2026-05-14	PAIR		[pazopanib-HLA-B] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[pazopanib-UGT1A1] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[peginterferon alfa-2a-IFNL3] CA Level: 1A >> 1B
+2026-05-14	PAIR		[peginterferon alfa-2a-IFNL4] CA Level: 1A >> 1B
+2026-05-14	PAIR		[peginterferon alfa-2b-IFNL3] CA Level: 1A >> 1B
+2026-05-14	PAIR		[peginterferon alfa-2b-IFNL3] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[peginterferon alfa-2b-IFNL4] CA Level: 1A >> 1B
+2026-05-14	PAIR		[perphenazine-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[pravastatin-KIF6] CA Level: 2B >> 3
+2026-05-14	PAIR		[probenecid-G6PD] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[procainamide-NAT2] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[propafenone-CYP2D6] PGx Testing: Informative PGx >> No Clinical PGx
+2026-05-14	PAIR		[propranolol-ADRB2] CA Level: none >> 3
+2026-05-14	PAIR		[propranolol-CYP2D6] CA Level: none >> 4
+2026-05-14	PAIR		[propranolol-CYP2D6] PGx Testing: none >> No Clinical PGx
+2026-05-14	PAIR		[protriptyline-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[quinine-CYP2D6] PGx Testing: Actionable PGx >> none
+2026-05-14	PAIR		[rabeprazole-CYP2C19] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[raltegravir-UGT1A1] PGx Testing: Informative PGx >> No Clinical PGx
+2026-05-14	PAIR		[ribostamycin-MT-RNR1] CA Level: 1A >> none
+2026-05-14	PAIR		[risperidone-CYP2D6] PGx Testing: Informative PGx >> No Clinical PGx
+2026-05-14	PAIR		[rosuvastatin-SLCO1B1] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[sulfadiazine-G6PD] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[sulfamethoxazole / trimethoprim-G6PD] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[sulfamethoxazole / trimethoprim-NAT2] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[sulfasalazine-NAT2] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[tamoxifen-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[thioguanine-TPMT] CA Level: 3 >> 1A
+2026-05-14	PAIR		[tolterodine-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[trimipramine-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[velaglucerase alfa-GBA] PGx Testing: Testing Required >> none
+2026-05-14	PAIR		[venlafaxine-CYP2D6] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-14	PAIR		[voriconazole-CYP2C19] PGx Testing: Actionable PGx >> Informative PGx
+2026-05-13	PAIR		marked peginterferon guideline pairs as retired
+2026-05-11	GENE_PHENOTYPE	TPMT	Updated the definition for an individual carrying 1 decreased function and 1 no function allele to IM instead of possible IM.
+2026-02-05	ALLELE_DEFINITION	CYP2C19	added *42
+2026-02-04	PAIR		added update PMID for thiopurine pairs
+2026-02-04	RECOMMENDATION	azathioprine	Updated for the guideline update 2025-2026
+2026-02-04	RECOMMENDATION	thioguanine	Updated for the guideline update 2025-2026
+2026-02-03	ALLELE_DEFINITION	TPMT	added *45, *46 and *47
+2026-02-03	ALLELE_FUNCTION_REFERENCE	NUDT15	*4 and *6 assigned Decreased Allele Biochemical Functional Status
+2026-02-03	ALLELE_FUNCTION_REFERENCE	NUDT15	Allele Clinical Functional Status updated for *4, *5, *6, *7, and *8; removed *2 because it became a sub-allele of *3
+2026-02-03	ALLELE_FUNCTION_REFERENCE	NUDT15	Strength of Evidence added for all alleles
+2026-02-03	ALLELE_FUNCTION_REFERENCE	NUDT15	Summary of Findings added for all alleles
+2026-02-03	ALLELE_FUNCTION_REFERENCE	TPMT	Allele clinical function assignments and PMIDs updated for *5, *6, *7, *8, *10, *13, *16, *17, *18, *20, *21, *22, *25, *26, *27, *28, *31, *33, *34, *37, *38, and *39
+2026-02-03	ALLELE_FUNCTION_REFERENCE	TPMT	Strength of Evidence added for all alleles
+2026-02-03	ALLELE_FUNCTION_REFERENCE	TPMT	Summary of Findings added for all alleles
+2026-02-03	GENE_CDS	NUDT15	updated for guideline update
+2026-02-03	GENE_CDS	TPMT	updated for guideline update
+2026-02-03	GENE_PHENOTYPE	NUDT15	updated with decreased function allele
+2026-02-03	GENE_PHENOTYPE	TPMT	updated with decreased function allele
+2026-02-03	RECOMMENDATION	mercaptopurine	Updated for the guideline update 2025-2026
+2026-01-29	ALLELE_DEFINITION	NUDT15	*2 has become a sub-allele of *3, see Notes tab
+2025-11-03	ALLELE_DEFINITION	CYP4F2	changed protein p.E129L to p.E129K for *12
+2025-11-03	ALLELE_DEFINITION	NUDT15	changed p.L30V to p.L30F in *16
+2025-11-03	ALLELE_FUNCTION_REFERENCE	NAT2	Added entries for 6 new star alleles defined by PharmVar: *70, *71, *72, *73, *74, and *75
+2025-10-27	ALLELE_DEFINITION	MT-RNR1	Changed m.930A>G to m.930G>A and added rsID; G is the reference allele and A the variant allele; changes made after discussion with guideline authors
+2025-10-27	ALLELE_FUNCTION_REFERENCE	MT-RNR1	Changed m.930A>G to m.930G>A; G is the reference allele and A the variant allele; changes made after discussion with guideline authors
+2025-10-27	FREQUENCY	MT-RNR1	Changed m.930A>G to m.930G>A; G is the reference allele and A the variant allele; changes made after discussion with guideline authors
+2025-10-14	ALLELE_DEFINITION	SLCO1B1	DELETED HAPLOTYPE: *3, *7, *12, *13, *38, *46
+ADDED: *55-*58 MODIFIED: *45 to add wobbles (combining *45 and *46)
+2025-10-14	ALLELE_FUNCTION_REFERENCE	SLCO1B1	Updated to PharmVar 6.2.17 which removed *3, *7, *12, *13, *38, and *46
+2025-09-24	ALLELE_FUNCTION_REFERENCE	NUDT15	*4 and *6 assigned Decreased Allele Biochemical Functional Status
+2025-09-24	ALLELE_FUNCTION_REFERENCE	NUDT15	Allele Clinical Functional Status updated for *4, *5, *6, *7, and *8
+2025-09-24	ALLELE_FUNCTION_REFERENCE	NUDT15	PMIDs updated for all alleles
+2025-09-24	ALLELE_FUNCTION_REFERENCE	NUDT15	Strength of Evidence added for all alleles
+2025-09-24	ALLELE_FUNCTION_REFERENCE	NUDT15	Summary of Findings added for all alleles
+2025-09-23	ALLELE_FUNCTION_REFERENCE	SLCO1B1	Based on PharmVar assessments of SLCO1B1 allele defintion, *46 merged with *45
+2025-09-23	ALLELE_FUNCTION_REFERENCE	SLCO1B1	Function assignment, strength of evidence, PMIDs, and summary of findings updated for *39, *41, and *45 based on PCEP evaluation
+2025-09-23	ALLELE_FUNCTION_REFERENCE	SLCO1B1	Strength of evidence, PMIDs, and summary of findings updated for *9 and *31 based on PCEP evaluation. *9 assigned biochemical functional status of decreased
+2025-09-15	ALLELE_DEFINITION	CFTR	changed semicolon to comma in F508C,S1251N
+2025-09-02	PAIR		updated NAT2-hydralazine pair for guideline release
+2025-09-01	RECOMMENDATION	hydralazine	created
+2025-08-25	ALLELE_DEFINITION	CFTR	added further variants included in ivacaftor label
+2025-08-25	ALLELE_FUNCTION_REFERENCE	CFTR	added further variants included in ivacaftor label
+2025-08-21	GUIDELINE		Removed redundant links to outdated supplemental files
+2025-08-21	GUIDELINE		Removed redundant links to outdated supplemental files
+2025-08-21	GUIDELINE		Removed redundant links to outdated supplemental files
+2025-08-21	GUIDELINE		Removed redundant links to outdated supplemental files
+2025-08-21	GUIDELINE		Removed redundant links to outdated supplemental files
+2025-08-21	GUIDELINE		Removed redundant links to outdated supplemental files
+2025-08-21	GUIDELINE		Removed redundant links to outdated supplemental files
+2025-08-21	GUIDELINE		Removed redundant links to outdated supplemental files
+2025-08-21	GUIDELINE		Removed redundant links to outdated supplemental files
+2025-08-21	GUIDELINE		Removed redundant links to outdated supplemental files
+2025-07-31	ALLELE_DEFINITION	NAT2	added *65-*75
+2025-07-23	GENE_CDS	ABCG2	added gene symbol as a prefix to the phenotype column values
+2025-07-23	GENE_CDS	CACNA1S	added gene symbol as a prefix to the phenotype column values
+2025-07-23	GENE_CDS	CYP2B6	added gene symbol as a prefix to the phenotype column values
+2025-07-23	GENE_CDS	CYP2C19	added gene symbol as a prefix to the phenotype column values
+2025-07-23	GENE_CDS	CYP2C9	added gene symbol as a prefix to the phenotype column values
+2025-07-23	GENE_CDS	CYP2D6	added gene symbol as a prefix to the phenotype column values
+2025-07-23	GENE_CDS	CYP3A5	added gene symbol as a prefix to the phenotype column values
+2025-07-23	GENE_CDS	DPYD	added gene symbol as a prefix to the phenotype column values
+2025-07-23	GENE_CDS	G6PD	added gene symbol as a prefix to the phenotype column values
+2025-07-23	GENE_CDS	HLA-A	added gene symbol as a prefix to the phenotype column values
+2025-07-23	GENE_CDS	HLA-B	added gene symbol as a prefix to the phenotype column values
+2025-07-23	GENE_CDS	MT-RNR1	added gene symbol as a prefix to the phenotype column values
+2025-07-23	GENE_CDS	NUDT15	added gene symbol as a prefix to the phenotype column values
+2025-07-23	GENE_CDS	RYR1	added gene symbol as a prefix to the phenotype column values
+2025-07-23	GENE_CDS	SLCO1B1	added gene symbol as a prefix to the phenotype column values
+2025-07-23	GENE_CDS	TPMT	added gene symbol as a prefix to the phenotype column values
+2025-07-23	GENE_CDS	UGT1A1	added gene symbol as a prefix to the phenotype column values
+2025-06-29	ALLELE_FUNCTION_REFERENCE	NUDT15	Added NUDT15 *22 and *23
+2025-06-16	ALLELE_DEFINITION	CYP2C19	added *40, *41
+2025-06-16	ALLELE_DEFINITION	CYP2C9	added *86-*88
+2025-06-16	ALLELE_DEFINITION	CYP4F2	new haplotypes *18-*23 added
+2025-06-16	ALLELE_DEFINITION	SLCO1B1	Added new alleles *50-*54
+2025-05-28	ALLELE_DEFINITION	CYP2B6	added rs2516199080
+2025-05-28	ALLELE_DEFINITION	CYP2C9	rs1216169538'; rs2493006942; rs761033063; rs2492587526; rs2492591692; rs2492634549; rs2492650213'; rs2492662738; rs2492662839
+2025-05-28	ALLELE_DEFINITION	CYP2D6	added rs1135837; rs1555888899; rs566108360; rs150216909; rs993385303; rs538707090; rs774943042; rs1477736084
+2025-05-13	GENE_CDS	NAT2	created
+2025-05-13	TEST_ALERT	hydralazine	created
+2025-05-07	ALLELE_DEFINITION	CYP2B6	added *50
+2025-05-01	ALLELE_DEFINITION	CYP2D6	*21 core allele definition changed; added allele *178-*185
+2025-03-06	ALLELE_DEFINITION	NAT2	added*54-*64
+2025-03-06	ALLELE_DEFINITION	NUDT15	*21 added
+2024-11-07	ALLELE_DEFINITION	NAT2	added*51-*53
 2024-10-31	ALLELE_DEFINITION	CYP2D6	added *177; updated *150 allele definition (rs16947 was removed from *150.002 suballele but is included in the *150.001 suballele, therefore A at position rs16947 was changed to R)
 2024-10-17	FREQUENCY	CYP2D6	corrected frequencies for PMIDs 36111505, 36294714
 2024-10-02	ALLELE_DEFINITION	CYP2D6	added *176
+2024-09-10	ALLELE_FUNCTION_REFERENCE	NUDT15	Added entries for 12 new star alleles defined by PharmVar: *10, *11, *12, *13, *14, *15, *16, *17, *18, *19, *20, *21
+2024-09-10	ALLELE_FUNCTION_REFERENCE	TPMT	Added new alleles from TPMT Nomenclature Committee: *42, *43, *44, *45, *46
 2024-07-25	PAIR		updated CYP2B6-methadone pair for guideline release
 2024-07-23	PAIR		updated beta blocker pairs for guideline release
 2024-07-09	ALLELE_DEFINITION	CYP2D6	added *173-*175
@@ -16,6 +214,7 @@ Date of Change	Type of Data	Subject	Note of Change
 2024-03-20	TEST_ALERT	azathioprine	Updated for the following phenotypes: TPMT Intermediate Metabolizer/NUDT15 Intermediate Metabolizer, TPMT Intermediate Metabolizer/Possible NUDT15 Intermediate Metabolizer, Possible TPMT Intermediate Metabolizer/NUDT15 Intermediate Metabolizer, Possible TPMT Intermediate Metabolizer/Possible NUDT15 Intermediate Metabolizer
 2024-03-20	TEST_ALERT	mercaptopurine	Updated for the following phenotypes: TPMT Intermediate Metabolizer/NUDT15 Intermediate Metabolizer, TPMT Intermediate Metabolizer/Possible NUDT15 Intermediate Metabolizer, Possible TPMT Intermediate Metabolizer/NUDT15 Intermediate Metabolizer, Possible TPMT Intermediate Metabolizer/Possible NUDT15 Intermediate Metabolizer
 2024-03-20	TEST_ALERT	thioguanine	Updated for the following phenotypes: TPMT Intermediate Metabolizer/NUDT15 Intermediate Metabolizer, TPMT Intermediate Metabolizer/Possible NUDT15 Intermediate Metabolizer, Possible TPMT Intermediate Metabolizer/NUDT15 Intermediate Metabolizer, Possible TPMT Intermediate Metabolizer/Possible NUDT15 Intermediate Metabolizer
+2024-03-11	ALLELE_DEFINITION	NAT2	Initial NAT2 release in PharmVar
 2024-02-14	FREQUENCY	RYR1	Gnomad v3 frequencies added
 2024-01-30	ALLELE_DEFINITION	CYP4F2	added *17
 2024-01-30	ALLELE_DEFINITION	DPYD	added PharmVar ID for c.1129-5923C>G
@@ -24,10 +223,12 @@ Date of Change	Type of Data	Subject	Note of Change
 2023-12-20	ALLELE_DEFINITION	MT-RNR1	Added "m." prefix to allele names
 2023-12-20	ALLELE_FUNCTION_REFERENCE	MT-RNR1	Added "m." prefix to allele names
 2023-12-20	FREQUENCY	MT-RNR1	Added "m." prefix to allele names
+2023-12-19	ALLELE_DEFINITION	RYR1	combined g.37687G>C and g.37687G>A and c.1615T>C and c.1615T>G
 2023-12-15	ALLELE_DEFINITION	CYP2D6	Modified: protein header 'p.E402L' to 'p.V402L'); NEW POSITION: Position 4125G>C/g.42126667C>G/g.9144G>C/rs1135832; Position 4134T>C/g.42126658A>G/g.9153T>C/rs1135836; Position 4167T>C/g.42126625A>G/g.9186T>C; Position 4170T>C/g.42126622A>G/g.9189T>C/rs747998333; Position 4173C>T/g.42126619G>A/g.9192C>T/rs28371736; Modified: *36 'PVID:PV00460' to 'PVID:PV02379'; *83 'PVID:PV00500' to 'PVID:PV02385'; *141'PVID:PV01593' to 'PVID:PV02389'
 2023-12-05	ALLELE_DEFINITION	RYR1	File was updated to include the RYR1 variants from supplemental table S2 of the ClinGen RYR1 VCEP publication 35849058 (see Notes tab)
 2023-12-05	ALLELE_FUNCTION_REFERENCE	RYR1	File was updated to include the RYR1 variants from supplemental table S2 of the ClinGen RYR1 VCEP publication 35849058 (see Notes tab); variant classification updated based on VCEP disusssion - see Notes tab
 2023-12-05	FREQUENCY	RYR1	File was updated to include the RYR1 variants from supplemental table S2 of the ClinGen RYR1 VCEP publication 35849058 (see Methods tab)
+2023-12-05	GENE_PHENOTYPE	RYR1	Changed description to reflect the mapping to the MH/RYR1 VCEP classifications.
 2023-12-05	RECOMMENDATION	desflurane	uploaded to CPIC db
 2023-12-05	RECOMMENDATION	enflurane	uploaded to CPIC db
 2023-12-05	RECOMMENDATION	halothane	uploaded to CPIC db
@@ -109,11 +310,9 @@ Date of Change	Type of Data	Subject	Note of Change
 2023-05-10	RECOMMENDATION	hydrocodone	changed AS ≥4.5 to ≥3.75 and 3.5 to 2.75 duu to changes in the CYP2D6 allele function assignment
 2023-05-10	RECOMMENDATION	imipramine	changed AS ≥4.5 to ≥3.75 and 3.5 to 2.75 duu to changes in the CYP2D6 allele function assignment
 2023-05-10	RECOMMENDATION	nortriptyline	changed AS ≥4.5 to ≥3.75 and 3.5 to 2.75 duu to changes in the CYP2D6 allele function assignment
-2023-05-10	RECOMMENDATION	ondansetron	changed AS ≥4.5 to ≥3.75 and 3.5 to 2.75 duu to changes in the CYP2D6 allele function assignment
 2023-05-10	RECOMMENDATION	tamoxifen	changed AS ≥4.5 to ≥3.75 and 3.5 to 2.75 duu to changes in the CYP2D6 allele function assignment
 2023-05-10	RECOMMENDATION	tramadol	changed AS ≥4.5 to ≥3.75 and 3.5 to 2.75 duu to changes in the CYP2D6 allele function assignment
 2023-05-10	RECOMMENDATION	trimipramine	changed AS ≥4.5 to ≥3.75 and 3.5 to 2.75 duu to changes in the CYP2D6 allele function assignment
-2023-05-10	RECOMMENDATION	tropisetron	changed AS ≥4.5 to ≥3.75 and 3.5 to 2.75 duu to changes in the CYP2D6 allele function assignment
 2023-05-10	TEST_ALERT	amitriptyline	changed AS ≥4.5 to ≥3.75 and 3.5 to 2.75 duu to changes in the CYP2D6 allele function assignment
 2023-05-10	TEST_ALERT	atomoxetine	changed AS ≥4.5 to ≥3.75 and 3.5 to 2.75 duu to changes in the CYP2D6 allele function assignment
 2023-05-10	TEST_ALERT	clomipramine	changed AS ≥4.5 to ≥3.75 and 3.5 to 2.75 duu to changes in the CYP2D6 allele function assignment
@@ -232,6 +431,8 @@ Date of Change	Type of Data	Subject	Note of Change
 2021-10-01	FREQUENCY	G6PD	created version 1
 2021-09-29	ALLELE_DEFINITION	TPMT	updated link to Nomenclature website and added note
 2021-09-24	ALLELE_DEFINITION	UGT1A1	changed representation for *36, *27, *28 from g.233760233 to g.233760235TA[6]; g.233760235TA[7]; g.233760235TA[8]; g.233760235TA[9] and from g.175490 to g.175492TA[6]; g.175492TA[7]; g.175492TA[8]; g.175492TA[9]
+2021-09-22	GENE_PHENOTYPE	ABCG2	file created
+2021-09-22	GENE_PHENOTYPE	SLCO1B1	Updated file based on CPIP statins update 2021
 2021-09-21	FREQUENCY	SLCO1B1	Updated allele table based on PharmVar SLCO1B1 release
 2021-09-17	ALLELE_FUNCTION_REFERENCE	CYP2C19	*39 added
 2021-09-17	FREQUENCY	CYP2C19	added *39 in the allele frequency and references tab
@@ -318,7 +519,7 @@ Date of Change	Type of Data	Subject	Note of Change
 2021-05-06	ALLELE_DEFINITION	CYP2C19	Moved *38 as reference as this allele matches the human genome CYP2C19 Reference sequence LRG_584 / NG_008384.3.
 2021-05-06	ALLELE_DEFINITION	CYP2C19	added *39
 2021-05-04	ALLELE_DEFINITION	CYP2C9	Changed file to use RefSeq NG_008385.2 positions, updated allele definitions and added new allele *71 from PharmVar
-2021-04-29	ALLELE_FUNCTION_REFERENCE	SLCO1B1	Based on PharVar assessments of SLCO1B1 allele defintion, *1A renamed *1, *1B renamed as *37, *1C reassigned as *38, added new alleles *39, *40, *41, *42, merged *17 with *15, merged *18 with *14, *21 with *20, *22 with *1, and *35 with *20.
+2021-04-29	ALLELE_FUNCTION_REFERENCE	SLCO1B1	Based on PharmVar assessments of SLCO1B1 allele defintion, *1A renamed *1, *1B renamed as *37, *1C reassigned as *38, added new alleles *39, *40, *41, *42, merged *17 with *15, merged *18 with *14, *21 with *20, *22 with *1, and *35 with *20.
 2021-04-28	ALLELE_DEFINITION	CYP2C19	romoved "delgene" text from *36
 2021-04-26	ALLELE_FUNCTION_REFERENCE	CYP2C9	Added PMID 15637526 to PMID column for *2
 2021-04-23	ALLELE_DEFINITION	CYP2B6	update cell Z2 from 21034T>C to 21034C>T
@@ -331,31 +532,31 @@ Date of Change	Type of Data	Subject	Note of Change
 2021-04-15	ALLELE_FUNCTION_REFERENCE	CYP2C9	Edited evidence summary column to comply with revised allele function SOP
 2021-04-14	ALLELE_DEFINITION	CYP2D6	corrected nucleotides for *114 to C in reference row and T in *144 row to align with GRCh38 nucleotides
 2021-04-11	ALLELE_DEFINITION	SLCO1B1	updated alleles based on PharmVar update: Update of alleles:
-			• *18, remove 578T>G (L193R) 
-			• *21: add L643F (1929 A>C, rs34671512)
-			• Rename *1A to *1
-			New rows (new alleles):
-			• Add row *37: *1B re-assigned as *37
-			• Add row: *38 (old *1c), 
-			• Add *39, *40, *41, *42 (*39-*42 from new sequence submissions)
-			New columns (core alleles from new submission):
-			• Add column: for R152L for *38 (no rsID yet, the one at the chr location show as G>C instead of G>A https://www.ncbi.nlm.nih.gov/snp/rs145144129)
-			• Add column: Splice donor for core alleles from *41 from new submissions
-			• Add column: Y173C for core alleles from *42 from new submissions
-			• Add column: R253X for core allele from *39
-			Remove rows (merges):
-			• *1B: reassigned as *37
-			• *17: merged *17 with *15 (-910G>A removed)
-			• *18: Merge *18 with *14 (L191=, F199=, S137= removed from core allele definition)
-			• *21: Merge *21 with *20 (-910G>A removed)
-			• *22: Merge *22 with *19 (L191= removed)
-			• *35: Merge *35 with *20 (F199= removed, no information for F199=)
-			Remove columns:
-			• Remove column: rs4149015 (-910G>A) from allele definition table (pass 500 upstream of exon 1)
-			• Remove column: 578T>G (L193R), since *18 no longer have this
-			• Remove column: L191= (rs4149057) from core allele definition, synonymous change
-			• Remove column: F199= (rs2291075) from core allele definition, synonymous change
-			• Remove column: S137= (rs11045818) from core allele definition, synonymous change
+• *18, remove 578T>G (L193R) 
+• *21: add L643F (1929 A>C, rs34671512)
+• Rename *1A to *1
+New rows (new alleles):
+• Add row *37: *1B re-assigned as *37
+• Add row: *38 (old *1c), 
+• Add *39, *40, *41, *42 (*39-*42 from new sequence submissions)
+New columns (core alleles from new submission):
+• Add column: for R152L for *38 (no rsID yet, the one at the chr location show as G>C instead of G>A https://www.ncbi.nlm.nih.gov/snp/rs145144129)
+• Add column: Splice donor for core alleles from *41 from new submissions
+• Add column: Y173C for core alleles from *42 from new submissions
+• Add column: R253X for core allele from *39
+Remove rows (merges):
+• *1B: reassigned as *37
+• *17: merged *17 with *15 (-910G>A removed)
+• *18: Merge *18 with *14 (L191=, F199=, S137= removed from core allele definition)
+• *21: Merge *21 with *20 (-910G>A removed)
+• *22: Merge *22 with *19 (L191= removed)
+• *35: Merge *35 with *20 (F199= removed, no information for F199=)
+Remove columns:
+• Remove column: rs4149015 (-910G>A) from allele definition table (pass 500 upstream of exon 1)
+• Remove column: 578T>G (L193R), since *18 no longer have this
+• Remove column: L191= (rs4149057) from core allele definition, synonymous change
+• Remove column: F199= (rs2291075) from core allele definition, synonymous change
+• Remove column: S137= (rs11045818) from core allele definition, synonymous change
 2021-04-01	ALLELE_DEFINITION	UGT1A1	deleted column for -3275T>G, *60 was removed as row but position was still included
 2021-03-30	ALLELE_DEFINITION	CYP2B6	*16 has been removed from PharmVar as a core allele and now is a suballele of *18, meaning that *18 may have an A or G at position 18053
 2021-03-03	FREQUENCY	MT-RNR1	File created
@@ -418,6 +619,7 @@ Date of Change	Type of Data	Subject	Note of Change
 2020-07-21	TEST_ALERT	methoxyflurane	split RYR1 or CACNA1S phenotyp and RYR1 or CACNA1S Activity score in one column per gene to match other two gene tables
 2020-07-21	TEST_ALERT	sevoflurane	split RYR1 or CACNA1S phenotyp and RYR1 or CACNA1S Activity score in one column per gene to match other two gene tables
 2020-07-21	TEST_ALERT	succinylcholine	split RYR1 or CACNA1S phenotyp and RYR1 or CACNA1S Activity score in one column per gene to match other two gene tables
+2020-07-20	GENE_PHENOTYPE	CYP3A5	added description
 2020-07-20	RECOMMENDATION	desflurane	created log
 2020-07-20	RECOMMENDATION	enflurane	created log
 2020-07-20	RECOMMENDATION	halothane	created log
@@ -440,6 +642,8 @@ Date of Change	Type of Data	Subject	Note of Change
 2020-07-17	RECOMMENDATION	atazanavir	Fixed a typo for "interrmediate metabolizer"
 2020-07-15	GENE_CDS	SLCO1B1	added EHR Priority Result Notation none and consultation text for Indeterminate
 2020-07-15	GENE_CDS	SLCO1B1	changed EHR Priority Result Notation from Normal/Routine/Low Risk to none for Possible Increased Function based on Consultation text
+2020-07-15	GENE_PHENOTYPE	SLCO1B1	file created
+2020-07-15	GENE_PHENOTYPE	UGT1A1	changed uncertain to unknown in the description text
 2020-07-15	RECOMMENDATION	simvastatin	added SLCO1B1 possible increased function row
 2020-07-15	TEST_ALERT	atorvastatin	added row for possible increased function
 2020-07-15	TEST_ALERT	lovastatin	added row for possible increased function
@@ -456,12 +660,10 @@ Date of Change	Type of Data	Subject	Note of Change
 2020-07-14	RECOMMENDATION	imipramine	added AS AS 2.5, 3, 3.5, 4, ≥3, ≥3.25, ≥3.5, ≥4, ≥4.5, ≥5, ≥6 rows
 2020-07-14	RECOMMENDATION	mercaptopurine	log created
 2020-07-14	RECOMMENDATION	nortriptyline	added AS AS 2.5, 3, 3.5, 4, ≥3, ≥3.25, ≥3.5, ≥4, ≥4.5, ≥5, ≥6 rows
-2020-07-14	RECOMMENDATION	ondansetron	added AS AS 2.5, 3, 3.5, 4, ≥3, ≥3.25, ≥3.5, ≥4, ≥4.5, ≥5, ≥6 rows
 2020-07-14	RECOMMENDATION	paroxetine	added AS AS 2.5, 3, 3.5, 4, ≥3, ≥3.25, ≥3.5, ≥4, ≥4.5, ≥5, ≥6 rows
 2020-07-14	RECOMMENDATION	tamoxifen	added AS AS 2.5, 3, 3.5, 4, ≥3, ≥3.25, ≥3.5, ≥4, ≥4.5, ≥5, ≥6 rows
 2020-07-14	RECOMMENDATION	thioguanine	log created
 2020-07-14	RECOMMENDATION	trimipramine	added AS AS 2.5, 3, 3.5, 4, ≥3, ≥3.25, ≥3.5, ≥4, ≥4.5, ≥5, ≥6 rows
-2020-07-14	RECOMMENDATION	tropisetron	added AS AS 2.5, 3, 3.5, 4, ≥3, ≥3.25, ≥3.5, ≥4, ≥4.5, ≥5, ≥6 rows
 2020-07-07	ALLELE_FUNCTION_REFERENCE	CACNA1S	Changed column B header to "Activity Value"
 2020-07-07	ALLELE_FUNCTION_REFERENCE	CYP2C9	Changed column B header to "Activity Value"
 2020-07-07	ALLELE_FUNCTION_REFERENCE	G6PD	Updated allele function with CPIC terms

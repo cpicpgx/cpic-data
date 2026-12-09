@@ -41,7 +41,11 @@ upload:
 
 .PHONY: upload-flow-charts
 upload-flow-charts:
-	aws s3 sync cpic-support-files/images/flow_chart s3://files.cpicpgx.org/images/flow_chart --profile cpic
+	aws s3 sync cpic-support-files/images/flow_chart s3://files.cpicpgx.org/images/flow_chart --exclude="*.DS_Store" --profile cpic
+
+.PHONY: upload-publications
+upload-publications:
+	aws s3 sync cpic-support-files/publication s3://files.cpicpgx.org/data/guideline/publication --exclude="*.md" --exclude="*.sh" --exclude=".git/*" --exclude=".idea/*" --exclude="*.DS_Store" --exclude=".gitignore" --profile cpic
 
 .PHONY: archive
 archive: dump upload
@@ -62,7 +66,7 @@ jar: compile
 
 .PHONY: data-changelog
 data-changelog:
-	@node src/main/node/writeChangelog.mjs
+	java -cp build/libs/CpicData-all.jar org.cpicpgx.exporter.ChangelogExporter -d .
 
 .PHONY: db-bootstrap
 db-bootstrap:
@@ -70,8 +74,8 @@ db-bootstrap:
 
 .PHONY: db-teardown
 db-teardown:
-	dropdb cpic -h localhost -U postgres
-	psql -X -q  -h localhost -U postgres -c "drop user cpic"
+	dropdb cpic -h ${PGHOST} -U postgres
+	psql -X -q  -h ${PGHOST} -U postgres -c "drop user cpic"
 
 .PHONY: db-init
 db-init: db-bootstrap db-update db-migrate
@@ -94,8 +98,8 @@ db-update: db-download db-refresh
 .PHONY: db-update-staging
 db-update-staging:
 	@echo "Database image copied and refreshed"
-	dropdb cpic-staging -h localhost -U postgres
-	createdb cpic-staging -h localhost -U postgres
+	dropdb cpic-staging -h ${PGHOST} -U postgres
+	createdb cpic-staging -h ${PGHOST} -U postgres
 	pg_dump cpic | psql cpic-staging
 
 .PHONY: db-migrate
@@ -119,7 +123,7 @@ clean:
 
 .PHONY: db-clean
 db-clean:
-	psql -h localhost -U postgres -c "drop database cpic; drop role web_anon; drop role cpic_api; drop role auth; drop role cpic;"
+	psql -h ${PGHOST} -U postgres -c "drop database cpic; drop role web_anon; drop role cpic_api; drop role auth; drop role cpic;"
 
 
 .PHONY: import
@@ -178,3 +182,7 @@ publish-diplotypes:
 .PHONY: publish-frequency
 publish-frequency:
 	java -cp build/libs/CpicData-all.jar org.cpicpgx.exporter.FrequencyExporter -d out -u
+
+.PHONY: stats
+stats:
+	java -cp build/libs/CpicData-all.jar org.cpicpgx.stats.StatisticsCollector

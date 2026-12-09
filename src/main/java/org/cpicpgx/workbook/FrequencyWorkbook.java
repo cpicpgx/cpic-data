@@ -17,11 +17,11 @@ import java.util.*;
 public class FrequencyWorkbook extends AbstractWorkbook {
   private static final String FILE_NAME_PATTERN = "%s_frequency_table.xlsx";
 
-  private static final String SHEET_NAME_METHODS = "Methods and Caveats";
-  private static final String SHEET_NAME_REFERENCES = "References";
-  private static final String SHEET_NAME_ALLELE = "Allele frequency";
-  private static final String SHEET_DIPLOTYPE = "Diplotype frequency";
-  private static final String SHEET_PHENOTYPE = "Phenotype frequency";
+  public static final String SHEET_NAME_METHODS = "Methods and Caveats";
+  public static final String SHEET_NAME_REFERENCES = "References";
+  public static final String SHEET_NAME_ALLELE = "Allele frequency";
+  public static final String SHEET_DIPLOTYPE = "Diplotype frequency";
+  public static final String SHEET_PHENOTYPE = "Phenotype frequency";
 
   private static final String[] REFERENCE_COLUMNS = new String[]{
       "Authors", "Year", "PMID", "Population group", "Population", "Add'l population info", "Subject type", "N subjects genotyped"
@@ -98,9 +98,23 @@ public class FrequencyWorkbook extends AbstractWorkbook {
     int i = REFERENCE_POP_HEADER_COL_COUNT;
     for (String frequency : frequencies) {
       if (frequency != null) {
-        writeStringCell(row, i, frequency);
+        writeFrequencyCell(row, i, frequency);
       }
       i += 1;
+    }
+  }
+
+  /**
+   * Writes a frequency that arrives as text. Numeric text is written as a number so the workbook's
+   * decimal and exponential number formats apply, which keeps the full value in the cell while
+   * displaying it readably. Anything that is not a number (a blank, or a label like "not reported")
+   * is written as text, since Excel number formats do not apply to text cells.
+   */
+  private void writeFrequencyCell(Row row, int colIdx, String frequency) {
+    try {
+      write(row, colIdx, new BigDecimal(frequency.trim()));
+    } catch (NumberFormatException ex) {
+      writeStringCell(row, colIdx, frequency);
     }
   }
   

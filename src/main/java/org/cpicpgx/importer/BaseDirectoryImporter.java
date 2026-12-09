@@ -5,12 +5,12 @@ import org.apache.commons.cli.*;
 import org.apache.commons.lang3.StringUtils;
 import org.cpicpgx.db.ConnectionFactory;
 import org.cpicpgx.exception.NotFoundException;
-import org.cpicpgx.workbook.AbstractWorkbook;
 import org.cpicpgx.model.FileType;
 import org.cpicpgx.util.Constants;
 import org.cpicpgx.util.DbHarness;
 import org.cpicpgx.util.RowWrapper;
 import org.cpicpgx.util.WorkbookWrapper;
+import org.cpicpgx.workbook.AbstractWorkbook;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -25,10 +25,7 @@ import java.nio.file.Paths;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
-import java.util.StringJoiner;
+import java.util.*;
 import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -247,6 +244,42 @@ public abstract class BaseDirectoryImporter {
     }
   }
 
+  void writeHistory(WorkbookWrapper workbook, String entityId) throws SQLException {
+    if (!workbook.hasSheet(AbstractWorkbook.HISTORY_SHEET_NAME)) {
+      return;
+    }
+
+    workbook.currentSheetIs(AbstractWorkbook.HISTORY_SHEET_NAME);
+
+    try (Connection conn = ConnectionFactory.newConnection()) {
+      PreparedStatement insertStmt = conn.prepareStatement("insert into change_log (entityId, type, date, note) values (?, ?, ?, ?)");
+      insertStmt.setString(1, entityId);
+      insertStmt.setString(2, getFileType().name());
+
+      for (int i = 1; i <= workbook.currentSheet.getLastRowNum(); i++) {
+        RowWrapper row = workbook.getRow(i);
+        if (row.hasNoText(0) ^ row.hasNoText(1)) {
+          throw new RuntimeException("Change log row " + (i + 1) + ": row must have both date and text");
+        }
+        else if (row.hasNoText(0)) continue;
+
+        Date date = row.getDate(0);
+        String note = row.getNullableText(1);
+
+        if (note.equalsIgnoreCase(AbstractWorkbook.LOG_FILE_CREATED)) continue;
+
+        insertStmt.setDate(3, new java.sql.Date(date.getTime()));
+        if (StringUtils.isNotBlank(note)) {
+          insertStmt.setString(4, note);
+        } else {
+          insertStmt.setString(4, Constants.NA);
+        }
+
+        insertStmt.executeUpdate();
+      }
+    }
+  }
+
   /**
    * Normalize activity score Strings before they can be inserted into the DB. Null values are allowed since not all
    * genes use activity scores. Normalize the strings to add trailing ".0" so all sources will agree. Also, blank
@@ -313,6 +346,19 @@ public abstract class BaseDirectoryImporter {
       db.writeChangeLog(entityId, date, note);
     }
   }
+
+    List<String> readNotes(WorkbookWrapper workbook) {
+        List<String> notes = new ArrayList<>();
+        for (int i = 1; i <= workbook.currentSheet.getLastRowNum(); i++) {
+            RowWrapper row = workbook.getRow(i);
+            if (row.hasNoText(0)) {
+                continue;
+            }
+
+            notes.add(row.getText(0));
+        }
+        return notes;
+    }
 
   String processMethods(WorkbookWrapper workbook) throws SQLException {
     StringJoiner methodsText = new StringJoiner("\n");
