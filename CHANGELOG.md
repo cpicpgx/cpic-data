@@ -1,3 +1,21 @@
+## [1.62.0](https://github.com/cpicpgx/cpic-data/compare/v1.61.0...v1.62.0) (2026-12-11)
+
+### Features
+
+* add data changes and DB export link to release notes ([e0fabc2](https://github.com/cpicpgx/cpic-data/commit/e0fabc2bd466735b7a4df21df48aa849306d86d2))
+* add data changes to release notes at deploy time from the production DB ([bfe93de](https://github.com/cpicpgx/cpic-data/commit/bfe93de11b42916fe3f3e28f4df92bbb38d061d9))
+
+### Bug Fixes
+
+* accommodate single implication column for two-gene recommendations ([d74b3c0](https://github.com/cpicpgx/cpic-data/commit/d74b3c0a3c08f4a32232823ce967a32dd9e15fe8))
+* make ChangelogExporter exit non-zero on failure without truncating data.tsv ([378b30c](https://github.com/cpicpgx/cpic-data/commit/378b30cfac38ad9dc2e27b6833d410418868a7bd))
+* read date-formatted formula cells as dates instead of null ([9178631](https://github.com/cpicpgx/cpic-data/commit/9178631a7d192e05bb61f91147a9b180aa591524))
+* use the public ClinPGx literature endpoint in lookupPublication ([8903d35](https://github.com/cpicpgx/cpic-data/commit/8903d359076e162269f5bf742049ab4dfa3687bd))
+* use the real release version and URL in the Ghost release post ([f13dc43](https://github.com/cpicpgx/cpic-data/commit/f13dc432dca6801d736ac4a40b0e46dd53014b94))
+
+
+Full DB export available: https://files.cpicpgx.org/data/database/cpic_db_dump-v1.62.0.sql.gz
+
 ## 1.61.0 (2026-10-26)
 
 * feat: add "subjectsobserved" to the allele_frequency table ([2ba3b16](https://github.com/cpicpgx/cpic-data/commit/2ba3b16))
